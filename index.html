@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Citizen Quiz — วิชาคอมพิวเตอร์</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:      #0d1117;
+            --surface: #161b22;
+            --border:  #30363d;
+            --blue:    #58a6ff;
+            --green:   #3fb950;
+            --red:     #f85149;
+            --yellow:  #d29922;
+            --purple:  #bc8cff;
+            --text:    #e6edf3;
+            --muted:   #8b949e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image:
+                radial-gradient(ellipse at 20% 20%, rgba(88,166,255,.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(63,185,80,.07) 0%, transparent 50%);
+        }
+ 
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 680px;
+            width: 100%;
+            box-shadow: 0 16px 48px rgba(0,0,0,.5);
+        }
+
+        /* ── SCREENS ── */
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        /* ── SHARED ── */
+        .text-center { text-align: center; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--blue); color: #000;
+            font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 16px;
+            border: none; border-radius: 10px; padding: 14px 32px;
+            cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s;
+            width: 100%; justify-content: center;
+        }
+        .btn:hover { background: #79b8ff; box-shadow: 0 4px 20px rgba(88,166,255,.4); transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+        .btn.green { background: var(--green); color: #000; }
+        .btn.green:hover { background: #56d364; box-shadow: 0 4px 20px rgba(63,185,80,.4); }
+
+        .input-wrap { position: relative; margin-bottom: 16px; }
+        .input-wrap span {
+            position: absolute; left: 14px; top: 50%;
+            transform: translateY(-50%); font-size: 18px; pointer-events: none;
+        }
+        input[type="text"] {
+            width: 100%; background: var(--bg); color: var(--text);
+            border: 1px solid var(--border); border-radius: 10px;
+            padding: 14px 14px 14px 46px; font-size: 16px;
+            font-family: 'Prompt', sans-serif; outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        input[type="text"]:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(88,166,255,.2); }
+
+        /* ── LESSON SLIDES ── */
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+        @keyframes slideIn { from{opacity:0;transform:translateX(24px)} to{opacity:1;transform:translateX(0)} }
+
+        .slide { display: none; }
+        .slide.active { display: block; animation: slideIn .35s ease; }
+
+        .slide-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(88,166,255,.12); color: var(--blue);
+            border: 1px solid rgba(88,166,255,.25); border-radius: 20px;
+            padding: 4px 14px; font-size: 12px;
+            font-family: 'Share Tech Mono', monospace; margin-bottom: 16px;
+        }
+        .slide-icon {
+            font-size: 52px; margin-bottom: 12px; display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+        .slide-title { font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 8px; line-height: 1.3; }
+        .slide-desc  { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+
+        .lesson-points { list-style: none; margin-bottom: 20px; }
+        .lesson-points li {
+            display: flex; align-items: flex-start; gap: 10px;
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: 10px; padding: 11px 14px; margin-bottom: 8px;
+            font-size: 14px; color: var(--text); text-align: left;
+        }
+        .lesson-points li .pt-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .info-box {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: 10px; padding: 14px; text-align: left;
+        }
+        .info-box .ib-icon  { font-size: 24px; margin-bottom: 6px; display: block; }
+        .info-box .ib-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+        .info-box .ib-body  { font-size: 12px; color: var(--muted); line-height: 1.7; }
+        .info-box.green-box  { border-color: rgba(63,185,80,.3);  background: rgba(63,185,80,.05);  }
+        .info-box.red-box    { border-color: rgba(248,81,73,.3);   background: rgba(248,81,73,.05);  }
+        .info-box.blue-box   { border-color: rgba(88,166,255,.3);  background: rgba(88,166,255,.05); }
+        .info-box.yellow-box { border-color: rgba(210,153,34,.3);  background: rgba(210,153,34,.05); }
+        .info-box.purple-box { border-color: rgba(188,140,255,.3); background: rgba(188,140,255,.05);}
+
+        .slide-progress { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
+        .sdot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: background .25s, transform .25s; }
+        .sdot.active { background: var(--blue); transform: scale(1.4); }
+        .sdot.done   { background: var(--green); }
+
+        .slide-nav { display: flex; gap: 10px; margin-top: 20px; }
+        .btn-outline {
+            flex: 1; background: transparent; color: var(--muted);
+            border: 1px solid var(--border); border-radius: 10px;
+            padding: 12px; font-family: 'Prompt', sans-serif;
+            font-size: 15px; cursor: pointer; transition: all .2s;
+        }
+        .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+        .btn-next {
+            flex: 2; background: var(--blue); color: #000; border: none;
+            border-radius: 10px; padding: 12px 24px;
+            font-family: 'Prompt', sans-serif; font-weight: 700;
+            font-size: 15px; cursor: pointer; transition: all .2s;
+        }
+        .btn-next:hover { background: #79b8ff; box-shadow: 0 4px 20px rgba(88,166,255,.35); }
+
+        /* ── GAME SCREEN ── */
+        .game-header {
+            display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
+        }
+        .player-tag {
+            background: rgba(88,166,255,.1); border: 1px solid rgba(88,166,255,.2);
+            border-radius: 8px; padding: 6px 14px; font-size: 13px;
+            font-family: 'Share Tech Mono', monospace; color: var(--blue);
+        }
+        .hearts { font-size: 24px; letter-spacing: 2px; }
+        .score-badge {
+            background: rgba(63,185,80,.1); border: 1px solid rgba(63,185,80,.2);
+            border-radius: 8px; padding: 6px 14px; font-size: 13px;
+            font-family: 'Share Tech Mono', monospace; color: var(--green);
+        }
+        canvas {
+            display: block; border-radius: 12px; border: 1px solid var(--border);
+            background: var(--bg); width: 100%; height: auto;
+        }
+        .key-guide { display: flex; gap: 12px; justify-content: center; margin-top: 14px; }
+        .key-box {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: 8px; padding: 8px 16px; font-size: 13px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .key {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 5px; padding: 2px 8px;
+            font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--blue);
+        }
+        .dot-bad  { width:10px; height:10px; border-radius:50%; background:var(--red);   display:inline-block; }
+        .dot-good { width:10px; height:10px; border-radius:50%; background:var(--green); display:inline-block; }
+
+        /* ── RESULT SCREEN ── */
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+        .stat-box .val { font-size: 28px; font-weight: 800; }
+        .stat-box .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+        .status-bar {
+            border-radius: 10px; padding: 14px 20px; margin: 0 0 20px;
+            font-weight: 600; font-size: 16px;
+        }
+        .s-great { background: rgba(63,185,80,.15);  border: 1px solid rgba(63,185,80,.3);  color: var(--green); }
+        .s-ok    { background: rgba(210,153,34,.15); border: 1px solid rgba(210,153,34,.3); color: var(--yellow); }
+        .s-fail  { background: rgba(248,81,73,.15);  border: 1px solid rgba(248,81,73,.3);  color: var(--red); }
+
+        /* ── FLASH ── */
+        .flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 999; transition: opacity .1s; }
+        .flash.red   { background: rgba(248,81,73,.25); }
+        .flash.green { background: rgba(63,185,80,.25); }
+        .flash.show  { opacity: 1; }
+    </style>
+</head>
+<body>
+
+<div id="flash" class="flash"></div>
+
+<div class="card" id="app">
+
+    <!-- ════════════════════════════════
+         SCREEN A: LESSON SLIDES
+         ════════════════════════════════ -->
+    <div class="screen active" id="screenLesson">
+        <div class="slide-progress" id="progressDots"></div>
+
+        <!-- Slide 0: Cover -->
+        <div class="slide active" id="slide-0">
+            <div class="text-center">
+                <span class="slide-icon">🌐</span>
+                <span class="slide-chip">📚 บทเรียนก่อนเริ่มเกม · CS101</span>
+                <h2 class="slide-title">ยินดีต้อนรับสู่วิชาคอมพิวเตอร์!</h2>
+                <p class="slide-desc">ก่อนเล่นเกม มาเรียนรู้เรื่อง <strong style="color:var(--blue)">พลเมืองดิจิทัล</strong> และ <strong style="color:var(--purple)">การรู้เท่าทันสื่อ</strong> กันก่อนนะ<br>มีทั้งหมด 6 สไลด์ ใช้เวลาแค่ 2 นาที!</p>
+            </div>
+            <div class="two-col">
+                <div class="info-box blue-box">
+                    <span class="ib-icon">🧑‍💻</span>
+                    <div class="ib-title">พลเมืองดิจิทัล</div>
+                    <div class="ib-body">การใช้เทคโนโลยีอย่างมีความรับผิดชอบและเคารพผู้อื่น</div>
+                </div>
+                <div class="info-box purple-box">
+                    <span class="ib-icon">📰</span>
+                    <div class="ib-title">การรู้เท่าทันสื่อ</div>
+                    <div class="ib-body">ความสามารถในการวิเคราะห์ ประเมิน และใช้ข้อมูลอย่างชาญฉลาด</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 1: Digital Citizenship คืออะไร -->
+        <div class="slide" id="slide-1">
+            <span class="slide-chip">🧑‍💻 พลเมืองดิจิทัล</span>
+            <span class="slide-icon">🏙️</span>
+            <h2 class="slide-title">พลเมืองดิจิทัล คืออะไร?</h2>
+            <p class="slide-desc">ผู้ที่ใช้อินเทอร์เน็ตและเทคโนโลยีได้อย่าง<strong style="color:var(--blue)">ปลอดภัย ถูกกฎหมาย มีจริยธรรม และรับผิดชอบ</strong></p>
+            <ul class="lesson-points">
+                <li><span class="pt-icon">🔐</span><span><strong>ความปลอดภัย</strong> — ปกป้องข้อมูลส่วนตัว ใช้รหัสผ่านที่แข็งแกร่ง</span></li>
+                <li><span class="pt-icon">⚖️</span><span><strong>ความถูกกฎหมาย</strong> — ไม่ละเมิดลิขสิทธิ์ ไม่แฮกระบบผู้อื่น</span></li>
+                <li><span class="pt-icon">🤝</span><span><strong>จริยธรรม</strong> — เคารพผู้อื่น ไม่บูลลี่ออนไลน์ ไม่แชร์ข้อมูลเท็จ</span></li>
+                <li><span class="pt-icon">💡</span><span><strong>ความรับผิดชอบ</strong> — คิดก่อนโพสต์ ทุกคำพูดมีผลต่อผู้อื่น</span></li>
+            </ul>
+        </div>
+
+        <!-- Slide 2: พฤติกรรม ดี vs ไม่ดี -->
+        <div class="slide" id="slide-2">
+            <span class="slide-chip">🧑‍💻 พลเมืองดิจิทัล</span>
+            <span class="slide-icon">⭐</span>
+            <h2 class="slide-title">พฤติกรรมดี vs ไม่ดี ในโลกออนไลน์</h2>
+            <p class="slide-desc">เปรียบเทียบให้เห็นชัดๆ ว่าพฤติกรรมไหนควรทำ และไม่ควรทำ</p>
+            <div class="two-col">
+                <div class="info-box green-box">
+                    <span class="ib-icon">✅</span>
+                    <div class="ib-title">ควรทำ</div>
+                    <div class="ib-body">
+                        ✔ ตั้งรหัสผ่านยาว 8+ ตัว<br>
+                        ✔ เปิด 2FA ทุกบัญชี<br>
+                        ✔ ออกจากระบบคอมสาธารณะ<br>
+                        ✔ อ้างอิงที่มาเมื่อแชร์รูป<br>
+                        ✔ วิจารณ์อย่างสร้างสรรค์
+                    </div>
+                </div>
+                <div class="info-box red-box">
+                    <span class="ib-icon">❌</span>
+                    <div class="ib-title">ไม่ควรทำ</div>
+                    <div class="ib-body">
+                        ✘ แชร์ข่าวลือโดยไม่ตรวจสอบ<br>
+                        ✘ ด่าทอรูปร่างผู้อื่น<br>
+                        ✘ ใช้ Wi-Fi สาธารณะโอนเงิน<br>
+                        ✘ ก๊อปปี้งานส่งครูโดยไม่อ้างอิง<br>
+                        ✘ แชร์รูปคนอื่นโดยไม่ขออนุญาต
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Media Literacy คืออะไร -->
+        <div class="slide" id="slide-3">
+            <span class="slide-chip" style="background:rgba(188,140,255,.12);color:var(--purple);border-color:rgba(188,140,255,.25)">📰 การรู้เท่าทันสื่อ</span>
+            <span class="slide-icon">🔍</span>
+            <h2 class="slide-title">การรู้เท่าทันสื่อ คืออะไร?</h2>
+            <p class="slide-desc">ทักษะในการ<strong style="color:var(--purple)">ค้นหา วิเคราะห์ ประเมิน และสร้างสรรค์</strong>เนื้อหาในสื่อต่างๆ อย่างมีวิจารณญาณ</p>
+            <ul class="lesson-points">
+                <li><span class="pt-icon">🔎</span><span><strong>ค้นหา</strong> — รู้จักเลือกแหล่งข้อมูลที่น่าเชื่อถือ เช่น เว็บราชการ งานวิจัย</span></li>
+                <li><span class="pt-icon">🧠</span><span><strong>วิเคราะห์</strong> — แยกข้อเท็จจริงออกจากความคิดเห็นและอารมณ์</span></li>
+                <li><span class="pt-icon">⚖️</span><span><strong>ประเมิน</strong> — ตรวจสอบว่าข่าวนั้นมีหลักฐานอ้างอิงหรือไม่</span></li>
+                <li><span class="pt-icon">✍️</span><span><strong>สร้างสรรค์</strong> — ผลิตเนื้อหาที่ถูกต้อง ไม่บิดเบือนข้อมูล</span></li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: สังเกต Fake News -->
+        <div class="slide" id="slide-4">
+            <span class="slide-chip" style="background:rgba(188,140,255,.12);color:var(--purple);border-color:rgba(188,140,255,.25)">📰 การรู้เท่าทันสื่อ</span>
+            <span class="slide-icon">🚨</span>
+            <h2 class="slide-title">สังเกตข่าวปลอม (Fake News) ยังไง?</h2>
+            <p class="slide-desc">ก่อนแชร์ข่าวทุกครั้ง ลองตรวจสอบสัญญาณเหล่านี้ก่อน!</p>
+            <div class="two-col">
+                <div class="info-box yellow-box">
+                    <span class="ib-icon">⚠️</span>
+                    <div class="ib-title">สัญญาณอันตราย</div>
+                    <div class="ib-body">
+                        • หัวข้อข่าวเกินจริง ตกใจ<br>
+                        • ไม่มีชื่อผู้เขียน / แหล่งอ้างอิง<br>
+                        • URL แปลกๆ ไม่ใช่เว็บดัง<br>
+                        • ภาพถ่ายไม่ตรงกับเนื้อหา<br>
+                        • วันที่ข่าวเก่ามากแต่แชร์ใหม่
+                    </div>
+                </div>
+                <div class="info-box blue-box">
+                    <span class="ib-icon">✅</span>
+                    <div class="ib-title">วิธีตรวจสอบ</div>
+                    <div class="ib-body">
+                        • ค้นหาจากแหล่งข่าวหลายแห่ง<br>
+                        • ใช้ Google Reverse Image Search<br>
+                        • ดู fact-check.afp.com<br>
+                        • ถามตัวเองว่า "อยากเชื่อหรือเปล่า?"<br>
+                        • คิดก่อนแชร์เสมอ!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: กรอกชื่อ + เริ่มเกม -->
+        <div class="slide" id="slide-5">
+            <div class="text-center">
+                <span class="slide-icon">🎮</span>
+                <h2 class="slide-title">พร้อมทดสอบความรู้แล้วหรือยัง?</h2>
+                <p class="slide-desc">เรียนจบแล้ว! ถึงเวลาทดสอบด้วยเกม<br>จัดเรียงพฤติกรรมให้ถูกฝั่ง ภายใน 3 นาที</p>
+            </div>
+            <div class="two-col" style="margin-bottom:16px">
+                <div class="info-box">
+                    <span class="ib-icon">❤️</span>
+                    <div class="ib-title">ระบบหัวใจ</div>
+                    <div class="ib-body">มี 3 ดวง · ตอบผิดครบ = Game Over</div>
+                </div>
+                <div class="info-box">
+                    <span class="ib-icon">⭐</span>
+                    <div class="ib-title">คะแนน</div>
+                    <div class="ib-body">10 คำถาม · ข้อละ 10 คะแนน · สูงสุด 100</div>
+                </div>
+            </div>
+            <div class="input-wrap">
+                <span>🎓</span>
+                <input type="text" id="playerNameInput" placeholder="กรอกชื่อนักเรียน..." autocomplete="off">
+            </div>
+            <button class="btn" onclick="startGame()">🚀 เริ่มเกมเลย!</button>
+        </div>
+
+        <!-- NAV -->
+        <div class="slide-nav" id="slideNav" style="margin-top:20px">
+            <button class="btn-outline" id="btnPrev" onclick="changeSlide(-1)" style="display:none">← ย้อนกลับ</button>
+            <button class="btn-next" id="btnNext" onclick="changeSlide(1)">ถัดไป →</button>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         SCREEN B: GAME
+         ════════════════════════════════ -->
+    <div class="screen" id="screenGame">
+        <div class="game-header">
+            <div class="player-tag" id="playerTag">👤</div>
+            <div class="hearts" id="heartsDisplay">❤️❤️❤️</div>
+            <div class="score-badge" id="scoreDisplay">⭐ 0 คะแนน</div>
+        </div>
+        <canvas id="gameCanvas" width="620" height="480"></canvas>
+        <div class="key-guide">
+            <div class="key-box"><span class="dot-bad"></span> <span class="key">←</span> พฤติกรรมไม่เหมาะสม</div>
+            <div class="key-box"><span class="key">→</span> <span class="dot-good"></span> พฤติกรรมที่ดี</div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         SCREEN C: RESULT
+         ════════════════════════════════ -->
+    <div class="screen" id="screenResult">
+        <div class="text-center" style="margin-bottom:20px">
+            <span id="resultIcon" style="font-size:72px;display:block;margin-bottom:8px;animation:float 2s ease-in-out infinite">🏆</span>
+            <h2 id="resultHeadline" style="font-size:24px;font-weight:800;margin-bottom:4px"></h2>
+            <p id="resultPlayer" style="font-family:'Share Tech Mono',monospace;color:var(--blue);font-size:16px"></p>
+        </div>
+        <div class="stat-grid">
+            <div class="stat-box"><div class="val" id="rScore" style="color:var(--green)">0</div><div class="lbl">คะแนน</div></div>
+            <div class="stat-box"><div class="val" id="rTotal" style="color:var(--blue)">0</div><div class="lbl">คำถาม</div></div>
+            <div class="stat-box"><div class="val" id="rWrong" style="color:var(--red)">0</div><div class="lbl">ตอบผิด</div></div>
+        </div>
+        <div class="status-bar" id="rStatus"></div>
+        <button class="btn green" onclick="resetGame()">🔄 เริ่มทำแบบฝึกหัดใหม่</button>
+    </div>
+
+</div><!-- .card -->
+
+<script>
+/* ════════════════════════════════════════
+   LESSON SLIDE LOGIC
+   ════════════════════════════════════════ */
+const TOTAL_SLIDES = 6;
+let curSlide = 0;
+
+function buildDots() {
+    const wrap = document.getElementById('progressDots');
+    wrap.innerHTML = '';
+    for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const d = document.createElement('div');
+        d.className = 'sdot' + (i === 0 ? ' active' : '');
+        d.id = 'dot' + i;
+        wrap.appendChild(d);
+    }
+}
+
+function changeSlide(dir) {
+    const slides = document.querySelectorAll('.slide');
+    slides[curSlide].classList.remove('active');
+    document.getElementById('dot' + curSlide).classList.remove('active');
+    document.getElementById('dot' + curSlide).classList.add('done');
+
+    curSlide = Math.max(0, curSlide + dir);
+
+    slides[curSlide].classList.add('active');
+    document.getElementById('dot' + curSlide).classList.remove('done');
+    document.getElementById('dot' + curSlide).classList.add('active');
+
+    document.getElementById('btnPrev').style.display = curSlide > 0 ? 'block' : 'none';
+
+    const nav = document.getElementById('slideNav');
+    if (curSlide === TOTAL_SLIDES - 1) {
+        nav.style.display = 'none';
+    } else {
+        nav.style.display = 'flex';
+        document.getElementById('btnNext').textContent =
+            curSlide === TOTAL_SLIDES - 2 ? '🎮 เริ่มทดสอบ →' : 'ถัดไป →';
+    }
+}
+
+buildDots();
+
+/* ════════════════════════════════════════
+   SHOW / HIDE SCREENS
+   ════════════════════════════════════════ */
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+/* ════════════════════════════════════════
+   GAME LOGIC
+   ════════════════════════════════════════ */
+let gamePlayerName = '';
+let gameScore = 0, gameHearts = 3, questDone = 0, wrongCount = 0;
+let gameActive = false, timeLeft = 180;
+let currentItem = null, particles = [], shakeTimer = 0;
+let timerInterval = null, animFrame = null;
+
+const allQ = [
+    { text:"ตรวจสอบแหล่งข่าวก่อนแชร์",         type:"good" },
+    { text:"โต้แย้งด้วยหลักการและเหตุผล",        type:"good" },
+    { text:"ตั้งรหัสผ่านยาวกว่า 8 ตัวอักษร",     type:"good" },
+    { text:"วิจารณ์ผลงานโดยสุจริตใจ",            type:"good" },
+    { text:"อ้างอิงที่มาของภาพเสมอ",              type:"good" },
+    { text:"เปิดระบบยืนยันตัวตน 2 ชั้น (2FA)",   type:"good" },
+    { text:"ออกจากระบบบนคอมสาธารณะ",            type:"good" },
+    { text:"ใช้ Wi-Fi ส่วนตัวเมื่อโอนเงิน",      type:"good" },
+    { text:"รายงานเนื้อหาที่เป็นอันตราย",         type:"good" },
+    { text:"สำรองข้อมูลสม่ำเสมอ",                type:"good" },
+    { text:"แชร์ข่าวลือรับเงินฟรี",               type:"bad"  },
+    { text:"ด่าทอรูปร่างหน้าตาผู้อื่น",           type:"bad"  },
+    { text:"ใช้ Wi-Fi สาธารณะโอนเงิน",           type:"bad"  },
+    { text:"โพสต์ประจานเพื่อนในกลุ่ม",           type:"bad"  },
+    { text:"ก๊อปปี้บทความมาส่งครูโดยไม่อ้างอิง", type:"bad"  },
+    { text:"คลิกลิงก์แปลกปลอมในอีเมล",           type:"bad"  },
+    { text:"นำรูปคนอื่นมาขายโดยไม่ขออนุญาต",    type:"bad"  },
+    { text:"ใช้รหัสผ่านเดิมซ้ำทุกเว็บ",           type:"bad"  },
+];
+
+let chosen = [];
+let qi = 0;
+
+function startGame() {
+    const name = document.getElementById('playerNameInput').value.trim();
+    if (!name) { document.getElementById('playerNameInput').focus(); return; }
+
+    gamePlayerName = name;
+    gameScore = 0; gameHearts = 3; questDone = 0; wrongCount = 0;
+    timeLeft = 180; gameActive = true;
+    currentItem = null; particles = []; shakeTimer = 0; qi = 0;
+
+    chosen = [...allQ].sort(() => 0.5 - Math.random()).slice(0, 10);
+
+    document.getElementById('playerTag').textContent = '👤 ' + name;
+    updateHeartsUI(); updateScoreUI();
+
+    showScreen('screenGame');
+
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+
+    clearInterval(timerInterval);
+    cancelAnimationFrame(animFrame);
+
+    timerInterval = setInterval(() => {
+        if (gameActive) { timeLeft--; if (timeLeft <= 0) endGame('finish', ctx, W, H); }
+    }, 1000);
+
+    spawnItem(ctx, W, H);
+    runLoop(ctx, W, H);
+
+    // key listener — remove old first
+    window.onkeydown = (e) => {
+        if (!currentItem || !gameActive) return;
+        if (e.key === 'ArrowLeft'  && currentItem.x > 100) currentItem.x -= 45;
+        if (e.key === 'ArrowRight' && currentItem.x < W - 100) currentItem.x += 45;
+        e.preventDefault();
+    };
+}
+
+function spawnItem(ctx, W, H) {
+    if (!gameActive) return;
+    if (qi >= 10) { endGame('finish', ctx, W, H); return; }
+    const q = chosen[qi++];
+    currentItem = { text: q.text, x: W / 2, y: 0, speed: 1.5 + qi * 0.1, type: q.type };
+}
+
+function spawnParticles(x, y, good) {
+    const color = good ? '#3fb950' : '#f85149';
+    for (let i = 0; i < 12; i++) {
+        const angle = (Math.PI * 2 / 12) * i + Math.random() * .5;
+        const speed = 2 + Math.random() * 3;
+        particles.push({ x, y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed, life: 1, color });
+    }
+}
+
+function flashScreen(color) {
+    const el = document.getElementById('flash');
+    el.className = 'flash ' + color + ' show';
+    setTimeout(() => el.classList.remove('show'), 300);
+}
+
+function updateHeartsUI() {
+    document.getElementById('heartsDisplay').textContent =
+        [0,1,2].map(i => i < gameHearts ? '❤️' : '🖤').join('');
+}
+function updateScoreUI() {
+    document.getElementById('scoreDisplay').textContent = '⭐ ' + gameScore + ' คะแนน';
+}
+
+function endGame(reason, ctx, W, H) {
+    if (!gameActive) return;
+    gameActive = false;
+    clearInterval(timerInterval);
+    cancelAnimationFrame(animFrame);
+
+    setTimeout(() => showResult(reason), reason === 'heartless' ? 1000 : 400);
+}
+
+function showResult(reason) {
+    const icon = reason === 'heartless' ? '💔' : '🏆';
+    const headline = reason === 'heartless'
+        ? '<span style="color:var(--red)">หมดหัวใจแล้ว!</span>'
+        : '<span style="color:var(--text)">ผลการเรียนรู้ของ</span>';
+
+    document.getElementById('resultIcon').textContent = icon;
+    document.getElementById('resultHeadline').innerHTML = headline;
+    document.getElementById('resultPlayer').textContent = gamePlayerName;
+    document.getElementById('rScore').textContent = gameScore;
+    document.getElementById('rTotal').textContent = questDone;
+    document.getElementById('rWrong').textContent = wrongCount;
+
+    const sb = document.getElementById('rStatus');
+    if (reason === 'heartless') {
+        sb.className = 'status-bar s-fail';
+        sb.textContent = '😢 หมดหัวใจก่อนจบ! ลองทบทวนบทเรียนแล้วเริ่มใหม่อีกครั้ง';
+    } else if (gameScore >= 80) {
+        sb.className = 'status-bar s-great';
+        sb.textContent = '🌟 ยอดเยี่ยมมาก! เข้าใจดิจิทัลซิติเซนชิปได้ดีมาก';
+    } else if (gameScore >= 50) {
+        sb.className = 'status-bar s-ok';
+        sb.textContent = '📚 ผ่านได้! แต่ควรทบทวนเรื่องความปลอดภัยออนไลน์เพิ่มเติม';
+    } else {
+        sb.className = 'status-bar s-fail';
+        sb.textContent = '🔁 ยังต้องเรียนรู้เพิ่ม ลองอ่านเนื้อหาในบทเรียนอีกครั้ง';
+    }
+
+    showScreen('screenResult');
+}
+
+function resetGame() {
+    // reset lesson slides
+    document.querySelectorAll('.slide').forEach((s,i) => {
+        s.classList.toggle('active', i === 0);
+    });
+    curSlide = 0;
+    buildDots();
+    document.getElementById('slideNav').style.display = 'flex';
+    document.getElementById('btnPrev').style.display = 'none';
+    document.getElementById('btnNext').textContent = 'ถัดไป →';
+    document.getElementById('playerNameInput').value = '';
+    showScreen('screenLesson');
+}
+
+/* ── DRAW LOOP ── */
+function runLoop(ctx, W, H) {
+    function update() {
+        if (!gameActive) return;
+
+        let ox = 0, oy = 0;
+        if (shakeTimer > 0) {
+            ox = (Math.random()-.5)*10; oy = (Math.random()-.5)*10; shakeTimer--;
+        }
+
+        ctx.save();
+        if (ox||oy) ctx.translate(ox, oy);
+
+        // BG
+        ctx.fillStyle = '#0d1117';
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(48,54,61,0.5)';
+        ctx.lineWidth = 1;
+        for (let x=0;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+        for (let y=0;y<H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+        // Zones
+        ctx.fillStyle = 'rgba(248,81,73,0.12)';
+        ctx.fillRect(0, H-70, W/2, 70);
+        ctx.strokeStyle = '#f85149'; ctx.lineWidth = 2;
+        ctx.strokeRect(0, H-70, W/2, 70);
+        ctx.fillStyle = '#f85149'; ctx.font = "bold 15px 'Prompt'"; ctx.textAlign = 'center';
+        ctx.fillText('❌  พฤติกรรมไม่เหมาะสม', W/4, H-30);
+        ctx.fillStyle = 'rgba(248,81,73,0.5)'; ctx.font = "12px 'Prompt'";
+        ctx.fillText('กด ← ซ้าย', W/4, H-12);
+
+        ctx.fillStyle = 'rgba(63,185,80,0.12)';
+        ctx.fillRect(W/2, H-70, W/2, 70);
+        ctx.strokeStyle = '#3fb950';
+        ctx.strokeRect(W/2, H-70, W/2, 70);
+        ctx.fillStyle = '#3fb950'; ctx.font = "bold 15px 'Prompt'"; ctx.textAlign = 'center';
+        ctx.fillText('✅  พฤติกรรมที่ดี', (W/4)*3, H-30);
+        ctx.fillStyle = 'rgba(63,185,80,0.5)'; ctx.font = "12px 'Prompt'";
+        ctx.fillText('กด → ขวา', (W/4)*3, H-12);
+
+        // Particles
+        particles = particles.filter(p => p.life > 0);
+        particles.forEach(p => {
+            p.x += p.vx; p.y += p.vy; p.life -= 0.04;
+            p.vx *= 0.95; p.vy *= 0.95;
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        // Item
+        if (currentItem) {
+            currentItem.y += currentItem.speed;
+            const ix = currentItem.x, iy = currentItem.y;
+            const bw = 420, bh = 68;
+
+            ctx.shadowBlur = 22; ctx.shadowColor = '#58a6ff';
+            ctx.fillStyle = '#161b22';
+            ctx.beginPath(); ctx.roundRect(ix-bw/2, iy-bh/2, bw, bh, 12); ctx.fill();
+            ctx.strokeStyle = '#58a6ff'; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            ctx.font = "26px serif"; ctx.textAlign = 'center';
+            ctx.fillText('📦', ix-bw/2+30, iy+9);
+
+            ctx.fillStyle = '#e6edf3'; ctx.font = "bold 20px 'Prompt'";
+            ctx.fillText(currentItem.text, ix+14, iy+8);
+
+            if (currentItem.y > H-80) {
+                const isLeft = currentItem.x < W/2;
+                const correct = (isLeft && currentItem.type==='bad') || (!isLeft && currentItem.type==='good');
+                questDone++;
+
+                if (correct) {
+                    gameScore += 10;
+                    flashScreen('green');
+                    spawnParticles(currentItem.x, currentItem.y, true);
+                    updateScoreUI();
+                } else {
+                    gameHearts--;
+                    wrongCount++;
+                    shakeTimer = 15;
+                    flashScreen('red');
+                    spawnParticles(currentItem.x, currentItem.y, false);
+                    updateHeartsUI();
+                    if (gameHearts <= 0) { endGame('heartless', ctx, W, H); ctx.restore(); return; }
+                }
+
+                currentItem = null;
+                if (questDone < 10) setTimeout(() => spawnItem(ctx, W, H), 600);
+                else setTimeout(() => endGame('finish', ctx, W, H), 600);
+            }
+        }
+
+        // HUD
+        ctx.fillStyle = 'rgba(22,27,34,0.95)'; ctx.fillRect(0, 0, W, 44);
+        ctx.strokeStyle = '#30363d'; ctx.lineWidth = 1; ctx.strokeRect(0, 0, W, 44);
+
+        ctx.font = "18px serif"; ctx.textAlign = 'left';
+        for (let i=0;i<3;i++) ctx.fillText(i < gameHearts ? '❤️' : '🖤', 12+i*26, 28);
+
+        ctx.fillStyle = '#3fb950'; ctx.font = "bold 15px 'Share Tech Mono', monospace";
+        ctx.textAlign = 'center';
+        ctx.fillText('⭐ ' + gameScore + ' pt', W/2, 28);
+
+        const mins = Math.floor(timeLeft/60), secs = timeLeft%60;
+        ctx.fillStyle = timeLeft <= 30 ? '#f85149' : '#58a6ff';
+        ctx.textAlign = 'right'; ctx.font = "bold 15px 'Share Tech Mono', monospace";
+        ctx.fillText('⏱ ' + mins + ':' + (secs<10?'0':'') + secs, W-12, 28);
+
+        const pct = questDone/10;
+        ctx.fillStyle = '#21262d'; ctx.fillRect(0, 43, W, 4);
+        ctx.fillStyle = '#58a6ff'; ctx.fillRect(0, 43, W*pct, 4);
+
+        ctx.restore();
+        animFrame = requestAnimationFrame(update);
+    }
+    animFrame = requestAnimationFrame(update);
+}
+</script>
+
+</body>
+</html>
