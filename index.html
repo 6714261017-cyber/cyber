@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>Digital Citizen Quiz — วิชาคอมพิวเตอร์</title>
+    <title>แบบฝึกหัด ม.3 — ความรู้เบื้องต้นเกี่ยวกับผังงาน (Flowchart)</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -32,7 +32,7 @@
                 radial-gradient(ellipse at 20% 20%, rgba(88,166,255,.08) 0%, transparent 50%),
                 radial-gradient(ellipse at 80% 80%, rgba(63,185,80,.07) 0%, transparent 50%);
         }
- 
+
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -188,6 +188,22 @@
         .s-ok    { background: rgba(210,153,34,.15); border: 1px solid rgba(210,153,34,.3); color: var(--yellow); }
         .s-fail  { background: rgba(248,81,73,.15);  border: 1px solid rgba(248,81,73,.3);  color: var(--red); }
 
+        /* ── GRADE BOXES ── */
+        .grade-box {
+            border: 1px solid var(--border);
+            border-radius: 10px; padding: 10px 14px;
+            display: flex; flex-direction: column; gap: 2px;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .grade-box.active {
+            transform: scale(1.04);
+            box-shadow: 0 0 16px rgba(255,255,255,.12);
+            border-width: 2px;
+        }
+        .grade-score { font-size: 20px; font-weight: 800; font-family: 'Share Tech Mono', monospace; }
+        .grade-label { font-size: 14px; font-weight: 700; color: var(--text); }
+        .grade-sub   { font-size: 11px; color: var(--muted); }
+
         /* ── FLASH ── */
         .flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 999; transition: opacity .1s; }
         .flash.red   { background: rgba(248,81,73,.25); }
@@ -210,112 +226,111 @@
         <!-- Slide 0: Cover -->
         <div class="slide active" id="slide-0">
             <div class="text-center">
-                <span class="slide-icon">🌐</span>
-                <span class="slide-chip">📚 บทเรียนก่อนเริ่มเกม · CS101</span>
-                <h2 class="slide-title">ยินดีต้อนรับสู่วิชาคอมพิวเตอร์!</h2>
-                <p class="slide-desc">ก่อนเล่นเกม มาเรียนรู้เรื่อง <strong style="color:var(--blue)">พลเมืองดิจิทัล</strong> และ <strong style="color:var(--purple)">การรู้เท่าทันสื่อ</strong> กันก่อนนะ<br>มีทั้งหมด 6 สไลด์ ใช้เวลาแค่ 2 นาที!</p>
+                <span class="slide-icon">📊</span>
+                <span class="slide-chip">📚 ใบความรู้ที่ 1 · วิชาคอมพิวเตอร์ ม.3</span>
+                <h2 class="slide-title">ความรู้เบื้องต้น<br>เกี่ยวกับผังงาน (Flowchart)</h2>
+                <p class="slide-desc">หน่วยการเรียนรู้ที่ 2 · การเขียนโปรแกรมภาษาขั้นพื้นฐาน<br>มีทั้งหมด 6 สไลด์ อ่านให้ครบก่อนทำแบบทดสอบ!</p>
             </div>
             <div class="two-col">
                 <div class="info-box blue-box">
-                    <span class="ib-icon">🧑‍💻</span>
-                    <div class="ib-title">พลเมืองดิจิทัล</div>
-                    <div class="ib-body">การใช้เทคโนโลยีอย่างมีความรับผิดชอบและเคารพผู้อื่น</div>
+                    <span class="ib-icon">📋</span>
+                    <div class="ib-title">ผังงานคืออะไร?</div>
+                    <div class="ib-body">แผนภาพที่ใช้สัญลักษณ์แสดงขั้นตอนการทำงานของโปรแกรม</div>
                 </div>
-                <div class="info-box purple-box">
-                    <span class="ib-icon">📰</span>
-                    <div class="ib-title">การรู้เท่าทันสื่อ</div>
-                    <div class="ib-body">ความสามารถในการวิเคราะห์ ประเมิน และใช้ข้อมูลอย่างชาญฉลาด</div>
+                <div class="info-box green-box">
+                    <span class="ib-icon">🔷</span>
+                    <div class="ib-title">สัญลักษณ์มาตรฐาน</div>
+                    <div class="ib-body">มีสัญลักษณ์กำหนดไว้ 9 แบบ แต่ละแบบมีความหมายเฉพาะ</div>
                 </div>
+            </div>
+            <div class="info-box purple-box" style="margin-bottom:0">
+                <span class="ib-icon">📝</span>
+                <div class="ib-title">หลักการเขียนผังงาน</div>
+                <div class="ib-body">ทิศทางการไหลของข้อมูล เริ่มจากบนลงล่าง หรือจากซ้ายไปขวา</div>
             </div>
         </div>
 
-        <!-- Slide 1: Digital Citizenship คืออะไร -->
+        <!-- Slide 1: ผังงานคืออะไร + ประโยชน์ -->
         <div class="slide" id="slide-1">
-            <span class="slide-chip">🧑‍💻 พลเมืองดิจิทัล</span>
-            <span class="slide-icon">🏙️</span>
-            <h2 class="slide-title">พลเมืองดิจิทัล คืออะไร?</h2>
-            <p class="slide-desc">ผู้ที่ใช้อินเทอร์เน็ตและเทคโนโลยีได้อย่าง<strong style="color:var(--blue)">ปลอดภัย ถูกกฎหมาย มีจริยธรรม และรับผิดชอบ</strong></p>
+            <span class="slide-chip">📋 ความหมายและประโยชน์</span>
+            <span class="slide-icon">💡</span>
+            <h2 class="slide-title">ผังงาน (Flowchart) คืออะไร?</h2>
+            <p class="slide-desc"><strong style="color:var(--blue)">ผังงาน</strong> คือ แผนภาพที่ใช้สัญลักษณ์รูปภาพและลูกศรแสดงขั้นตอนการทำงานของโปรแกรมหรือระบบ แบ่งได้ 2 ประเภท</p>
+            <div class="two-col" style="margin-bottom:14px">
+                <div class="info-box blue-box">
+                    <span class="ib-icon">🏢</span>
+                    <div class="ib-title">ผังงานระบบ</div>
+                    <div class="ib-body">(System Flowchart)<br>แสดงขั้นตอนการทำงานภายในระบบงานใหญ่ เช่น ระบบธนาคาร</div>
+                </div>
+                <div class="info-box green-box">
+                    <span class="ib-icon">💻</span>
+                    <div class="ib-title">ผังงานโปรแกรม</div>
+                    <div class="ib-body">(Program Flowchart)<br>แสดงขั้นตอนการทำงานในโปรแกรม รับข้อมูล ประมวลผล แสดงผล</div>
+                </div>
+            </div>
             <ul class="lesson-points">
-                <li><span class="pt-icon">🔐</span><span><strong>ความปลอดภัย</strong> — ปกป้องข้อมูลส่วนตัว ใช้รหัสผ่านที่แข็งแกร่ง</span></li>
-                <li><span class="pt-icon">⚖️</span><span><strong>ความถูกกฎหมาย</strong> — ไม่ละเมิดลิขสิทธิ์ ไม่แฮกระบบผู้อื่น</span></li>
-                <li><span class="pt-icon">🤝</span><span><strong>จริยธรรม</strong> — เคารพผู้อื่น ไม่บูลลี่ออนไลน์ ไม่แชร์ข้อมูลเท็จ</span></li>
-                <li><span class="pt-icon">💡</span><span><strong>ความรับผิดชอบ</strong> — คิดก่อนโพสต์ ทุกคำพูดมีผลต่อผู้อื่น</span></li>
+                <li><span class="pt-icon">✅</span><span>ช่วยสำลักขั้นตอนการทำงานได้ง่าย ไม่สับสน</span></li>
+                <li><span class="pt-icon">✅</span><span>ช่วยตรวจสอบและแก้ไขงานได้ง่าย เมื่อเกิดข้อผิดพลาด</span></li>
+                <li><span class="pt-icon">✅</span><span>ใช้เป็นสื่อความหมายด้วยภาพ เข้าใจง่ายกว่าการบรรยายเป็นตัวอักษร</span></li>
             </ul>
         </div>
 
-        <!-- Slide 2: พฤติกรรม ดี vs ไม่ดี -->
+        <!-- Slide 2: สัญลักษณ์ที่ควรรู้ (กลุ่ม 1) -->
         <div class="slide" id="slide-2">
-            <span class="slide-chip">🧑‍💻 พลเมืองดิจิทัล</span>
-            <span class="slide-icon">⭐</span>
-            <h2 class="slide-title">พฤติกรรมดี vs ไม่ดี ในโลกออนไลน์</h2>
-            <p class="slide-desc">เปรียบเทียบให้เห็นชัดๆ ว่าพฤติกรรมไหนควรทำ และไม่ควรทำ</p>
+            <span class="slide-chip">🔷 สัญลักษณ์ผังงาน</span>
+            <span class="slide-icon">🔷</span>
+            <h2 class="slide-title">สัญลักษณ์ผังงานที่ต้องรู้ (1)</h2>
+            <p class="slide-desc">สัญลักษณ์แต่ละรูปร่างมี<strong style="color:var(--blue)">ความหมายเฉพาะ</strong> ห้ามใช้สลับกัน</p>
+            <ul class="lesson-points">
+                <li><span class="pt-icon">⬭</span><span><strong>Terminator (วงรี)</strong> — แทนจุดเริ่มต้น (Start) และจุดสิ้นสุด (End) ของผังงาน</span></li>
+                <li><span class="pt-icon">▭</span><span><strong>Process (สี่เหลี่ยม)</strong> — แทนการประมวลผล เช่น การคำนวณ การกำหนดค่า</span></li>
+                <li><span class="pt-icon">◇</span><span><strong>Decision (ข้าวหลามตัด)</strong> — แทนการตัดสินใจ เงื่อนไข มีทางออก 2 ทาง (ใช่/ไม่ใช่)</span></li>
+                <li><span class="pt-icon">▱</span><span><strong>Data (ขนมเปียกปูน)</strong> — แทนการรับข้อมูล Input หรือแสดงผล Output</span></li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: สัญลักษณ์ที่ควรรู้ (กลุ่ม 2) -->
+        <div class="slide" id="slide-3">
+            <span class="slide-chip">🔷 สัญลักษณ์ผังงาน</span>
+            <span class="slide-icon">🔶</span>
+            <h2 class="slide-title">สัญลักษณ์ผังงานที่ต้องรู้ (2)</h2>
+            <p class="slide-desc">สัญลักษณ์เพิ่มเติมที่ใช้งานบ่อย ควรจำให้แม่น</p>
+            <ul class="lesson-points">
+                <li><span class="pt-icon">⌨️</span><span><strong>Manual Input</strong> — การรับข้อมูลทางแป้นพิมพ์จากผู้ใช้งาน</span></li>
+                <li><span class="pt-icon">🖥️</span><span><strong>Display</strong> — การแสดงผลทางหน้าจอหรือเครื่องพิมพ์</span></li>
+                <li><span class="pt-icon">📦</span><span><strong>Predefined Process</strong> — ระบุการทำงานในฟังก์ชันย่อย (Sub-function)</span></li>
+                <li><span class="pt-icon">⭕</span><span><strong>Connect (วงกลม)</strong> — จุดเชื่อมต่อในหน้าเดียวกัน ใช้เมื่อผังงานยาวมาก</span></li>
+                <li><span class="pt-icon">➡️</span><span><strong>Flow (ลูกศร)</strong> — แสดงทิศทางการดำเนินงาน เริ่มจากบนลงล่าง/ซ้ายไปขวา</span></li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: หลักการเขียนผังงาน -->
+        <div class="slide" id="slide-4">
+            <span class="slide-chip" style="background:rgba(188,140,255,.12);color:var(--purple);border-color:rgba(188,140,255,.25)">📝 หลักการเขียนผังงาน</span>
+            <span class="slide-icon">📐</span>
+            <h2 class="slide-title">หลักการเขียนผังงานที่ดี</h2>
+            <p class="slide-desc">ผังงานที่ดีต้องเขียนให้ <strong style="color:var(--purple)">ถูกต้อง ชัดเจน และอ่านเข้าใจง่าย</strong></p>
             <div class="two-col">
                 <div class="info-box green-box">
                     <span class="ib-icon">✅</span>
                     <div class="ib-title">ควรทำ</div>
                     <div class="ib-body">
-                        ✔ ตั้งรหัสผ่านยาว 8+ ตัว<br>
-                        ✔ เปิด 2FA ทุกบัญชี<br>
-                        ✔ ออกจากระบบคอมสาธารณะ<br>
-                        ✔ อ้างอิงที่มาเมื่อแชร์รูป<br>
-                        ✔ วิจารณ์อย่างสร้างสรรค์
+                        ✔ ใช้สัญลักษณ์มาตรฐาน<br>
+                        ✔ เขียนจากบนลงล่าง<br>
+                        ✔ มีจุดเริ่มต้นและสิ้นสุดจุดเดียว<br>
+                        ✔ เขียนคำอธิบายสั้น กระชับ<br>
+                        ✔ ขนาดสัญลักษณ์เหมาะสม สม่ำเสมอ
                     </div>
                 </div>
                 <div class="info-box red-box">
                     <span class="ib-icon">❌</span>
                     <div class="ib-title">ไม่ควรทำ</div>
                     <div class="ib-body">
-                        ✘ แชร์ข่าวลือโดยไม่ตรวจสอบ<br>
-                        ✘ ด่าทอรูปร่างผู้อื่น<br>
-                        ✘ ใช้ Wi-Fi สาธารณะโอนเงิน<br>
-                        ✘ ก๊อปปี้งานส่งครูโดยไม่อ้างอิง<br>
-                        ✘ แชร์รูปคนอื่นโดยไม่ขออนุญาต
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 3: Media Literacy คืออะไร -->
-        <div class="slide" id="slide-3">
-            <span class="slide-chip" style="background:rgba(188,140,255,.12);color:var(--purple);border-color:rgba(188,140,255,.25)">📰 การรู้เท่าทันสื่อ</span>
-            <span class="slide-icon">🔍</span>
-            <h2 class="slide-title">การรู้เท่าทันสื่อ คืออะไร?</h2>
-            <p class="slide-desc">ทักษะในการ<strong style="color:var(--purple)">ค้นหา วิเคราะห์ ประเมิน และสร้างสรรค์</strong>เนื้อหาในสื่อต่างๆ อย่างมีวิจารณญาณ</p>
-            <ul class="lesson-points">
-                <li><span class="pt-icon">🔎</span><span><strong>ค้นหา</strong> — รู้จักเลือกแหล่งข้อมูลที่น่าเชื่อถือ เช่น เว็บราชการ งานวิจัย</span></li>
-                <li><span class="pt-icon">🧠</span><span><strong>วิเคราะห์</strong> — แยกข้อเท็จจริงออกจากความคิดเห็นและอารมณ์</span></li>
-                <li><span class="pt-icon">⚖️</span><span><strong>ประเมิน</strong> — ตรวจสอบว่าข่าวนั้นมีหลักฐานอ้างอิงหรือไม่</span></li>
-                <li><span class="pt-icon">✍️</span><span><strong>สร้างสรรค์</strong> — ผลิตเนื้อหาที่ถูกต้อง ไม่บิดเบือนข้อมูล</span></li>
-            </ul>
-        </div>
-
-        <!-- Slide 4: สังเกต Fake News -->
-        <div class="slide" id="slide-4">
-            <span class="slide-chip" style="background:rgba(188,140,255,.12);color:var(--purple);border-color:rgba(188,140,255,.25)">📰 การรู้เท่าทันสื่อ</span>
-            <span class="slide-icon">🚨</span>
-            <h2 class="slide-title">สังเกตข่าวปลอม (Fake News) ยังไง?</h2>
-            <p class="slide-desc">ก่อนแชร์ข่าวทุกครั้ง ลองตรวจสอบสัญญาณเหล่านี้ก่อน!</p>
-            <div class="two-col">
-                <div class="info-box yellow-box">
-                    <span class="ib-icon">⚠️</span>
-                    <div class="ib-title">สัญญาณอันตราย</div>
-                    <div class="ib-body">
-                        • หัวข้อข่าวเกินจริง ตกใจ<br>
-                        • ไม่มีชื่อผู้เขียน / แหล่งอ้างอิง<br>
-                        • URL แปลกๆ ไม่ใช่เว็บดัง<br>
-                        • ภาพถ่ายไม่ตรงกับเนื้อหา<br>
-                        • วันที่ข่าวเก่ามากแต่แชร์ใหม่
-                    </div>
-                </div>
-                <div class="info-box blue-box">
-                    <span class="ib-icon">✅</span>
-                    <div class="ib-title">วิธีตรวจสอบ</div>
-                    <div class="ib-body">
-                        • ค้นหาจากแหล่งข่าวหลายแห่ง<br>
-                        • ใช้ Google Reverse Image Search<br>
-                        • ดู fact-check.afp.com<br>
-                        • ถามตัวเองว่า "อยากเชื่อหรือเปล่า?"<br>
-                        • คิดก่อนแชร์เสมอ!
+                        ✘ ใช้สัญลักษณ์ผิดประเภท<br>
+                        ✘ เขียนทิศทางสับสน<br>
+                        ✘ มีจุดเริ่มต้นหลายจุด<br>
+                        ✘ ขาดลูกศรแสดงทิศทาง<br>
+                        ✘ เขียนคำอธิบายยาวเกินไป
                     </div>
                 </div>
             </div>
@@ -326,7 +341,7 @@
             <div class="text-center">
                 <span class="slide-icon">🎮</span>
                 <h2 class="slide-title">พร้อมทดสอบความรู้แล้วหรือยัง?</h2>
-                <p class="slide-desc">เรียนจบแล้ว! ถึงเวลาทดสอบด้วยเกม<br>จัดเรียงพฤติกรรมให้ถูกฝั่ง ภายใน 3 นาที</p>
+                <p class="slide-desc">อ่านบทเรียนครบแล้ว! ถึงเวลาทดสอบด้วยเกม<br>แยกแยะ <strong style="color:var(--green)">ข้อความที่ถูกต้อง</strong> ออกจาก <strong style="color:var(--red)">ข้อความที่ผิด</strong> เกี่ยวกับ Flowchart</p>
             </div>
             <div class="two-col" style="margin-bottom:16px">
                 <div class="info-box">
@@ -365,8 +380,8 @@
         </div>
         <canvas id="gameCanvas" width="620" height="480"></canvas>
         <div class="key-guide">
-            <div class="key-box"><span class="dot-bad"></span> <span class="key">←</span> พฤติกรรมไม่เหมาะสม</div>
-            <div class="key-box"><span class="key">→</span> <span class="dot-good"></span> พฤติกรรมที่ดี</div>
+            <div class="key-box"><span class="dot-bad"></span> <span class="key">←</span> ข้อความที่ผิด / ไม่ถูกต้อง</div>
+            <div class="key-box"><span class="key">→</span> <span class="dot-good"></span> ข้อความที่ถูกต้อง</div>
         </div>
     </div>
 
@@ -385,6 +400,34 @@
             <div class="stat-box"><div class="val" id="rWrong" style="color:var(--red)">0</div><div class="lbl">ตอบผิด</div></div>
         </div>
         <div class="status-bar" id="rStatus"></div>
+
+        <!-- เกณฑ์การให้คะแนน -->
+        <div style="margin-bottom:20px">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:600;letter-spacing:.5px;">📊 เกณฑ์การให้คะแนน</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div id="grade4" class="grade-box" style="border-color:rgba(63,185,80,.3);background:rgba(63,185,80,.07)">
+                    <span class="grade-score" style="color:var(--green)">90–100</span>
+                    <span class="grade-label">ดีเยี่ยม 🌟</span>
+                    <span class="grade-sub">ระดับ 4</span>
+                </div>
+                <div id="grade3" class="grade-box" style="border-color:rgba(88,166,255,.3);background:rgba(88,166,255,.07)">
+                    <span class="grade-score" style="color:var(--blue)">70–89</span>
+                    <span class="grade-label">ดี 👍</span>
+                    <span class="grade-sub">ระดับ 3</span>
+                </div>
+                <div id="grade2" class="grade-box" style="border-color:rgba(210,153,34,.3);background:rgba(210,153,34,.07)">
+                    <span class="grade-score" style="color:var(--yellow)">50–69</span>
+                    <span class="grade-label">พอใช้ 📚</span>
+                    <span class="grade-sub">ระดับ 2</span>
+                </div>
+                <div id="grade1" class="grade-box" style="border-color:rgba(248,81,73,.3);background:rgba(248,81,73,.07)">
+                    <span class="grade-score" style="color:var(--red)">0–49</span>
+                    <span class="grade-label">ต้องปรับปรุง 🔁</span>
+                    <span class="grade-sub">ระดับ 1</span>
+                </div>
+            </div>
+        </div>
+
         <button class="btn green" onclick="resetGame()">🔄 เริ่มทำแบบฝึกหัดใหม่</button>
     </div>
 
@@ -452,24 +495,26 @@ let currentItem = null, particles = [], shakeTimer = 0;
 let timerInterval = null, animFrame = null;
 
 const allQ = [
-    { text:"ตรวจสอบแหล่งข่าวก่อนแชร์",         type:"good" },
-    { text:"โต้แย้งด้วยหลักการและเหตุผล",        type:"good" },
-    { text:"ตั้งรหัสผ่านยาวกว่า 8 ตัวอักษร",     type:"good" },
-    { text:"วิจารณ์ผลงานโดยสุจริตใจ",            type:"good" },
-    { text:"อ้างอิงที่มาของภาพเสมอ",              type:"good" },
-    { text:"เปิดระบบยืนยันตัวตน 2 ชั้น (2FA)",   type:"good" },
-    { text:"ออกจากระบบบนคอมสาธารณะ",            type:"good" },
-    { text:"ใช้ Wi-Fi ส่วนตัวเมื่อโอนเงิน",      type:"good" },
-    { text:"รายงานเนื้อหาที่เป็นอันตราย",         type:"good" },
-    { text:"สำรองข้อมูลสม่ำเสมอ",                type:"good" },
-    { text:"แชร์ข่าวลือรับเงินฟรี",               type:"bad"  },
-    { text:"ด่าทอรูปร่างหน้าตาผู้อื่น",           type:"bad"  },
-    { text:"ใช้ Wi-Fi สาธารณะโอนเงิน",           type:"bad"  },
-    { text:"โพสต์ประจานเพื่อนในกลุ่ม",           type:"bad"  },
-    { text:"ก๊อปปี้บทความมาส่งครูโดยไม่อ้างอิง", type:"bad"  },
-    { text:"คลิกลิงก์แปลกปลอมในอีเมล",           type:"bad"  },
-    { text:"นำรูปคนอื่นมาขายโดยไม่ขออนุญาต",    type:"bad"  },
-    { text:"ใช้รหัสผ่านเดิมซ้ำทุกเว็บ",           type:"bad"  },
+    // ── ถูกต้อง (good) ──
+    { text:'Terminator ใช้แทนจุดเริ่มต้นและจุดสิ้นสุด',     type:'good' },
+    { text:'สัญลักษณ์ Process รูปร่างเป็นสี่เหลี่ยมผืนผ้า',  type:'good' },
+    { text:'Decision ใช้แทนการตัดสินใจ มีทางออก 2 ทาง',      type:'good' },
+    { text:'ลูกศร (Flow) แสดงทิศทางการดำเนินงาน',            type:'good' },
+    { text:'ผังงานควรเขียนจากบนลงล่างหรือซ้ายไปขวา',         type:'good' },
+    { text:'ผังงานมีจุดเริ่มต้นและสิ้นสุดเพียงจุดเดียว',      type:'good' },
+    { text:'Connect ใช้เชื่อมต่อผังงานในหน้าเดียวกัน',        type:'good' },
+    { text:'Data ใช้แทนการรับข้อมูลหรือแสดงผลข้อมูล',        type:'good' },
+    { text:'ผังงานช่วยให้ตรวจสอบและแก้ไขงานได้ง่าย',         type:'good' },
+    { text:'Predefined Process ใช้ระบุการทำงานในฟังก์ชันย่อย', type:'good' },
+    // ── ผิด (bad) ──
+    { text:'Terminator รูปร่างเป็นสี่เหลี่ยมผืนผ้า',          type:'bad'  },
+    { text:'Decision มีทางออกทางเดียวเท่านั้น',               type:'bad'  },
+    { text:'สัญลักษณ์ทุกรูปแบบใช้แทนกันได้',                  type:'bad'  },
+    { text:'ผังงานควรเขียนจากขวาไปซ้ายเสมอ',                  type:'bad'  },
+    { text:'Process ใช้แทนจุดเริ่มต้นของโปรแกรม',             type:'bad'  },
+    { text:'ผังงานไม่จำเป็นต้องมีลูกศรแสดงทิศทาง',            type:'bad'  },
+    { text:'ผังงานมีจุดเริ่มต้นได้หลายจุด',                    type:'bad'  },
+    { text:'Connect ใช้เชื่อมต่อผังงานคนละหน้าเท่านั้น',      type:'bad'  },
 ];
 
 let chosen = [];
@@ -569,19 +614,28 @@ function showResult(reason) {
     const sb = document.getElementById('rStatus');
     if (reason === 'heartless') {
         sb.className = 'status-bar s-fail';
-        sb.textContent = '😢 หมดหัวใจก่อนจบ! ลองทบทวนบทเรียนแล้วเริ่มใหม่อีกครั้ง';
+        sb.textContent = '😢 หมดหัวใจก่อนจบ! ลองกลับไปอ่านใบความรู้ที่ 1 เรื่อง Flowchart อีกครั้ง';
     } else if (gameScore >= 80) {
         sb.className = 'status-bar s-great';
-        sb.textContent = '🌟 ยอดเยี่ยมมาก! เข้าใจดิจิทัลซิติเซนชิปได้ดีมาก';
+        sb.textContent = '🌟 ยอดเยี่ยม! เข้าใจผังงาน (Flowchart) ได้ดีมาก พร้อมเขียนโปรแกรมแล้ว!';
     } else if (gameScore >= 50) {
         sb.className = 'status-bar s-ok';
-        sb.textContent = '📚 ผ่านได้! แต่ควรทบทวนเรื่องความปลอดภัยออนไลน์เพิ่มเติม';
+        sb.textContent = '📚 ผ่านได้! แต่ควรทบทวนเรื่องสัญลักษณ์ผังงานให้แม่นยำกว่านี้';
     } else {
         sb.className = 'status-bar s-fail';
-        sb.textContent = '🔁 ยังต้องเรียนรู้เพิ่ม ลองอ่านเนื้อหาในบทเรียนอีกครั้ง';
+        sb.textContent = '🔁 ยังต้องเรียนรู้เพิ่ม ลองอ่านใบความรู้ที่ 1 และจำสัญลักษณ์ให้ครบก่อนนะ';
     }
 
     showScreen('screenResult');
+
+    // highlight active grade
+    ['grade1','grade2','grade3','grade4'].forEach(id => {
+        document.getElementById(id).classList.remove('active');
+    });
+    if (reason === 'heartless' || gameScore <= 49)   document.getElementById('grade1').classList.add('active');
+    else if (gameScore <= 69) document.getElementById('grade2').classList.add('active');
+    else if (gameScore <= 89) document.getElementById('grade3').classList.add('active');
+    else                      document.getElementById('grade4').classList.add('active');
 }
 
 function resetGame() {
@@ -625,7 +679,7 @@ function runLoop(ctx, W, H) {
         ctx.strokeStyle = '#f85149'; ctx.lineWidth = 2;
         ctx.strokeRect(0, H-70, W/2, 70);
         ctx.fillStyle = '#f85149'; ctx.font = "bold 15px 'Prompt'"; ctx.textAlign = 'center';
-        ctx.fillText('❌  พฤติกรรมไม่เหมาะสม', W/4, H-30);
+        ctx.fillText('❌  ข้อความที่ผิด', W/4, H-30);
         ctx.fillStyle = 'rgba(248,81,73,0.5)'; ctx.font = "12px 'Prompt'";
         ctx.fillText('กด ← ซ้าย', W/4, H-12);
 
@@ -634,7 +688,7 @@ function runLoop(ctx, W, H) {
         ctx.strokeStyle = '#3fb950';
         ctx.strokeRect(W/2, H-70, W/2, 70);
         ctx.fillStyle = '#3fb950'; ctx.font = "bold 15px 'Prompt'"; ctx.textAlign = 'center';
-        ctx.fillText('✅  พฤติกรรมที่ดี', (W/4)*3, H-30);
+        ctx.fillText('✅  ข้อความที่ถูกต้อง', (W/4)*3, H-30);
         ctx.fillStyle = 'rgba(63,185,80,0.5)'; ctx.font = "12px 'Prompt'";
         ctx.fillText('กด → ขวา', (W/4)*3, H-12);
 
@@ -653,7 +707,7 @@ function runLoop(ctx, W, H) {
         if (currentItem) {
             currentItem.y += currentItem.speed;
             const ix = currentItem.x, iy = currentItem.y;
-            const bw = 420, bh = 68;
+            const bw = 500, bh = 80;
 
             ctx.shadowBlur = 22; ctx.shadowColor = '#58a6ff';
             ctx.fillStyle = '#161b22';
@@ -661,11 +715,27 @@ function runLoop(ctx, W, H) {
             ctx.strokeStyle = '#58a6ff'; ctx.lineWidth = 2.5; ctx.stroke();
             ctx.shadowBlur = 0;
 
+            // icon
             ctx.font = "26px serif"; ctx.textAlign = 'center';
             ctx.fillText('📦', ix-bw/2+30, iy+9);
 
-            ctx.fillStyle = '#e6edf3'; ctx.font = "bold 20px 'Prompt'";
-            ctx.fillText(currentItem.text, ix+14, iy+8);
+            // wrap text
+            ctx.fillStyle = '#e6edf3'; ctx.font = "bold 18px 'Prompt'";
+            ctx.textAlign = 'center';
+            const maxW = bw - 80;
+            const words = currentItem.text.split('');
+            // measure and split into lines
+            let line = '', lines = [];
+            for (let ch of currentItem.text) {
+                const test = line + ch;
+                if (ctx.measureText(test).width > maxW && line.length > 0) {
+                    lines.push(line); line = ch;
+                } else { line = test; }
+            }
+            if (line) lines.push(line);
+            const lineH = 22;
+            const startY = iy - ((lines.length-1) * lineH / 2) + 6;
+            lines.forEach((l, i) => ctx.fillText(l, ix + 14, startY + i * lineH));
 
             if (currentItem.y > H-80) {
                 const isLeft = currentItem.x < W/2;
@@ -693,25 +763,32 @@ function runLoop(ctx, W, H) {
             }
         }
 
-        // HUD
-        ctx.fillStyle = 'rgba(22,27,34,0.95)'; ctx.fillRect(0, 0, W, 44);
-        ctx.strokeStyle = '#30363d'; ctx.lineWidth = 1; ctx.strokeRect(0, 0, W, 44);
+        // HUD — taller bar to avoid overlap
+        ctx.fillStyle = 'rgba(22,27,34,0.97)'; ctx.fillRect(0, 0, W, 50);
+        ctx.strokeStyle = '#30363d'; ctx.lineWidth = 1; ctx.strokeRect(0, 0, W, 50);
 
+        // hearts (left)
         ctx.font = "18px serif"; ctx.textAlign = 'left';
-        for (let i=0;i<3;i++) ctx.fillText(i < gameHearts ? '❤️' : '🖤', 12+i*26, 28);
+        for (let i=0;i<3;i++) ctx.fillText(i < gameHearts ? '❤️' : '🖤', 10+i*28, 32);
 
-        ctx.fillStyle = '#3fb950'; ctx.font = "bold 15px 'Share Tech Mono', monospace";
+        // score (center-left)
+        ctx.fillStyle = '#3fb950'; ctx.font = "bold 14px 'Share Tech Mono', monospace";
         ctx.textAlign = 'center';
-        ctx.fillText('⭐ ' + gameScore + ' pt', W/2, 28);
+        ctx.fillText('⭐ ' + gameScore + ' pt', W/2 - 60, 32);
 
+        // packet counter (center)
+        ctx.fillStyle = '#8b949e'; ctx.font = "13px 'Prompt'";
+        ctx.fillText('ข้อ ' + questDone + '/10', W/2 + 30, 32);
+
+        // timer (right)
         const mins = Math.floor(timeLeft/60), secs = timeLeft%60;
         ctx.fillStyle = timeLeft <= 30 ? '#f85149' : '#58a6ff';
-        ctx.textAlign = 'right'; ctx.font = "bold 15px 'Share Tech Mono', monospace";
-        ctx.fillText('⏱ ' + mins + ':' + (secs<10?'0':'') + secs, W-12, 28);
+        ctx.textAlign = 'right'; ctx.font = "bold 14px 'Share Tech Mono', monospace";
+        ctx.fillText('⏱ ' + mins + ':' + (secs<10?'0':'') + secs, W-10, 32);
 
         const pct = questDone/10;
-        ctx.fillStyle = '#21262d'; ctx.fillRect(0, 43, W, 4);
-        ctx.fillStyle = '#58a6ff'; ctx.fillRect(0, 43, W*pct, 4);
+        ctx.fillStyle = '#21262d'; ctx.fillRect(0, 49, W, 4);
+        ctx.fillStyle = '#58a6ff'; ctx.fillRect(0, 49, W*pct, 4);
 
         ctx.restore();
         animFrame = requestAnimationFrame(update);
